@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Case Record – Valentine Evaluation</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+  margin:0;
+  padding:20px;
+  font-family:"Times New Roman", serif;
+  background:#f6f6f6;
+  overflow-x:hidden;
+}
+
+/* Floating hearts */
+.heart{
+  position:fixed;
+  bottom:-20px;
+  color:#d6336c;
+  opacity:.5;
+  animation:floatUp linear infinite;
+  pointer-events:none;
+}
+@keyframes floatUp{
+  from{transform:translateY(0);opacity:.6}
+  to{transform:translateY(-120vh);opacity:0}
+}
+
+/* Main sheet */
+.sheet{
+  max-width:800px;
+  margin:auto;
+  background:#ffffff;
+  padding:32px;
+  border:1px solid #000;
+  animation:fadeIn 1s ease;
+}
+@keyframes fadeIn{
+  from{opacity:0}
+  to{opacity:1}
+}
+
+h1,h2{text-align:center;margin:6px 0}
+h2{font-size:16px;font-weight:normal}
+
+hr{border:none;border-top:1px solid #000;margin:14px 0}
+p{margin:6px 0;line-height:1.5}
+
+.section-title{
+  font-weight:bold;
+  text-decoration:underline;
+  margin-top:10px;
+}
+
+.buttons{
+  text-align:center;
+  margin-top:20px;
+}
+
+button{
+  padding:10px 22px;
+  margin:10px;
+  font-size:16px;
+  cursor:pointer;
+  border:1px solid #000;
+  background:#fff;
+}
+#noBtn{opacity:.7}
+
+.hidden{display:none}
+
+/* Page 2 */
+.message-box{
+  border:1px dashed #000;
+  padding:20px;
+  margin-top:20px;
+  text-align:center;
+}
+
+/* Confetti */
+.confetti{
+  position:fixed;
+  width:6px;
+  height:6px;
+  animation:fall 3s linear forwards;
+}
+@keyframes fall{
+  to{transform:translateY(120vh) rotate(720deg);opacity:0}
+}
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<div class="sheet" id="page1">
+
+<h1>CASE RECORD</h1>
+<h2>Department of General Medicine</h2>
+
+<hr>
+
+<p><strong>Hospital No:</strong> V/14/02</p>
+<p><strong>Date & Time:</strong> 14 February, 09:15 AM</p>
+<p><strong>Consultant:</strong> Dr. Sasi</p>
+
+<hr>
+
+<p><strong>Patient Name:</strong> Sunny</p>
+<p><strong>Age / Sex:</strong> Confidential / Female</p>
+<p><strong>Occupation:</strong> Medico</p>
+<p><strong>Informant:</strong> Patient herself (reliable)</p>
+
+<hr>
+
+<p class="section-title">Chief Complaint</p>
+<p>
+Palpitations, unexplained smiling, and emotional comfort on interaction with a
+particular individual.
+</p>
+
+<p class="section-title">History of Present Illness</p>
+<p>
+Patient was apparently asymptomatic until repeated interaction with the consultant.
+Symptoms developed gradually, are pleasant in nature, and progressive.
+Symptoms worsen on absence of consultant and are relieved on communication.
+</p>
+
+<p class="section-title">Past History</p>
+<p>
+No prior Valentine documented. No psychiatric or emotional illness.
+</p>
+
+<p class="section-title">Personal History</p>
+<p>
+Diet: Mixed<br>
+Sleep: Disturbed (thinking about consultant)<br>
+Habits: Nil
+</p>
+
+<p class="section-title">General Examination</p>
+<p>
+Patient conscious, coherent, oriented ×3.<br>
+Pulse: Increased (emotionally)<br>
+BP: Labile around consultant
+</p>
+
+<p class="section-title">Systemic Examination</p>
+<p>
+CVS: S1 S2 present, heart involved<br>
+RS: Bilateral air entry present<br>
+CNS: Higher mental functions intact, judgment biased
+</p>
+
+<p class="section-title">Provisional Diagnosis</p>
+<p>
+<strong>Acute Valentine Syndrome</strong><br>
+Examiner-induced, non-infectious, non-reversible
+</p>
+
+<p class="section-title">Plan / Advice</p>
+<p>
+Definitive management requires patient consent.
+</p>
+
+<div class="buttons">
+  <button onclick="acceptYes()">YES</button>
+  <button id="noBtn" onclick="reject()">NO</button>
+</div>
+
+<p id="note" class="hidden"></p>
+
+<p style="text-align:right;margin-top:30px">
+Dr. Sasi<br>
+(Reg. No: Permanently Yours)
+</p>
+
+</div>
+
+<!-- PAGE 2 -->
+<div class="sheet hidden" id="page2">
+
+<h1>CONSENT OBTAINED</h1>
+<hr>
+
+<p>
+im so grateful to celebrate my first valentine with the best girl ever,<br>
+cheers to many more first valentinesss every year for us so im the most proud
+of asking my first valentine ever out
+</p>
+
+<div class="buttons">
+  <button onclick="showSurprise()">SURPRISEEEE</button>
+</div>
+
+<div class="message-box hidden" id="surprise">
+Babeeee mrng eyy chusthunnav idhi 😌<br><br>
+so i the surprise enti antey<br>
+my valentine gift and ur bday gift hint is<br><br>
+<strong>red ❤️ · hard 💎 · evergreen 🌿</strong>
+</div>
+
+</div>
+
+<script>
+/* Hearts */
+function heart(){
+  const h=document.createElement("div");
+  h.className="heart";
+  h.innerHTML="❤";
+  h.style.left=Math.random()*100+"vw";
+  h.style.fontSize=(12+Math.random()*18)+"px";
+  h.style.animationDuration=(4+Math.random()*4)+"s";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),8000);
+}
+setInterval(heart,600);
+
+/* Confetti */
+function confetti(){
+  const colors=["#d6336c","#ffb3c1","#ffd6e0"];
+  for(let i=0;i<40;i++){
+    const c=document.createElement("div");
+    c.className="confetti";
+    c.style.left=Math.random()*100+"vw";
+    c.style.top="-10px";
+    c.style.background=colors[Math.floor(Math.random()*colors.length)];
+    document.body.appendChild(c);
+    setTimeout(()=>c.remove(),3000);
+  }
+}
+
+/* NO logic */
+let n=0;
+const notes=[
+ "Doctor’s note: Please reconsider.",
+ "Second opinion advised.",
+ "Clinical correlation favors YES.",
+ "Final advice: Trust the consultant."
+];
+function reject(){
+  document.getElementById("note").classList.remove("hidden");
+  document.getElementById("note").innerText="🩺 "+notes[Math.min(n,notes.length-1)];
+  n++;
+  document.getElementById("noBtn")
+    .style.transform=`translate(${Math.random()*40-20}px,0)`;
+}
+
+/* YES */
+function acceptYes(){
+  document.getElementById("page1").classList.add("hidden");
+  document.getElementById("page2").classList.remove("hidden");
+  confetti();
+  window.scrollTo(0,0);
+}
+
+/* Surprise */
+function showSurprise(){
+  document.getElementById("surprise").classList.remove("hidden");
+  confetti();
+}
+</script>
+
+</body>
+</html>
